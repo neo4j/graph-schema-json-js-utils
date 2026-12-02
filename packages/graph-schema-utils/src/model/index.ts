@@ -20,9 +20,11 @@ export class GraphSchema {
     this.extractRelationshipTypes();
   }
   private extractNodeLabels() {
-    const nodeLabels = this.nodeObjectTypes.flatMap(
-      (nodeObjectType) => nodeObjectType.labels
-    );
+    const nodeLabels = this.nodeObjectTypes.flatMap((nodeObjectType) => [
+      ...nodeObjectType.labels,
+      ...nodeObjectType.impliedLabels,
+      ...nodeObjectType.optionalLabels,
+    ]);
     this.nodeLabels = [...new Set(nodeLabels)];
   }
   private extractRelationshipTypes() {
@@ -89,6 +91,8 @@ export class RelationshipType {
 export class NodeObjectType {
   $id: string;
   labels: NodeLabel[];
+  impliedLabels: NodeLabel[];
+  optionalLabels: NodeLabel[];
   description?: string;
   aliases?: string[];
   reference?: string;
@@ -98,10 +102,14 @@ export class NodeObjectType {
     labels: NodeLabel[],
     description?: string,
     aliases?: string[],
-    reference?: string
+    reference?: string,
+    impliedLabels: NodeLabel[] = [],
+    optionalLabels: NodeLabel[] = []
   ) {
     this.$id = id;
     this.labels = labels;
+    this.impliedLabels = impliedLabels;
+    this.optionalLabels = optionalLabels;
     if (description !== undefined) {
       this.description = description;
     }

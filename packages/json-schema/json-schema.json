@@ -68,6 +68,32 @@
                       "required": ["$ref"]
                     }
                   },
+                  "impliedLabels": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "$ref": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": ["$ref"]
+                    }
+                  },
+                  "optionalLabels": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "$ref": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": ["$ref"]
+                    }
+                  },
                   "description": {
                     "type": "string"
                   },

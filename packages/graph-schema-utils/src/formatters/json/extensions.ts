@@ -652,6 +652,14 @@ const nodeObjectType = {
       $id: nodeObjectType.$id,
       labels: nodeObjectType.labels.map(nodeLabel.toRef),
     };
+    if (nodeObjectType.impliedLabels.length > 0) {
+      result.impliedLabels = nodeObjectType.impliedLabels.map(nodeLabel.toRef);
+    }
+    if (nodeObjectType.optionalLabels.length > 0) {
+      result.optionalLabels = nodeObjectType.optionalLabels.map(
+        nodeLabel.toRef
+      );
+    }
     if (nodeObjectType.description !== undefined) {
       result.description = nodeObjectType.description;
     }
@@ -672,7 +680,11 @@ const nodeObjectType = {
       nodeObjectType.labels.map(({ $ref }) => labelLookup($ref)),
       nodeObjectType.description,
       nodeObjectType.aliases,
-      nodeObjectType.reference
+      nodeObjectType.reference,
+      (nodeObjectType.impliedLabels ?? []).map(({ $ref }) => labelLookup($ref)),
+      (nodeObjectType.optionalLabels ?? []).map(({ $ref }) =>
+        labelLookup($ref)
+      )
     );
   },
   toRef: (nodeObjectType: NodeObjectType) => {
