@@ -1,5 +1,11 @@
 # @neo4j/graph-schema-utils
 
+## 1.0.0-next.27
+
+### Patch Changes
+
+- 751d608: adding support for implied and optional labels
+
 ## 1.0.0-next.26
 
 ### Patch Changes

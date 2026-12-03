@@ -1,5 +1,11 @@
 # @neo4j/graph-json-schema
 
+## 1.0.0-next.13
+
+### Patch Changes
+
+- 751d608: adding support for implied and optional labels
+
 ## 1.0.0-next.12
 
 ### Patch Changes
