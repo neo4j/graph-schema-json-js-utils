@@ -406,6 +406,58 @@ describe("Serializer tests", () => {
     );
   });
 
+  test("Serializes implied and optional labels as refs, omits them when empty and round-trips them", () => {
+    const actor = new model.NodeLabel("nl:Actor", "Actor", []);
+    const person = new model.NodeLabel("nl:Person", "Person", []);
+    const director = new model.NodeLabel("nl:Director", "Director", []);
+    const actorType = new model.NodeObjectType(
+      "n:Actor",
+      [actor],
+      undefined,
+      undefined,
+      undefined,
+      [person],
+      [director]
+    );
+    const personType = new model.NodeObjectType("n:Person", [person]);
+    const directorType = new model.NodeObjectType("n:Director", [director]);
+    const schema = new model.GraphSchema(
+      [actorType, personType, directorType],
+      []
+    );
+
+    assert.deepEqual(
+      schema.nodeLabels.map((l) => l.$id).sort(),
+      ["nl:Actor", "nl:Director", "nl:Person"]
+    );
+
+    const serialized = toJson(schema);
+    const { nodeObjectTypes } =
+      JSON.parse(serialized).graphSchemaRepresentation.graphSchema;
+
+    assert.deepEqual(nodeObjectTypes[0].labels, [{ $ref: "#nl:Actor" }]);
+    assert.deepEqual(nodeObjectTypes[0].impliedLabels, [
+      { $ref: "#nl:Person" },
+    ]);
+    assert.deepEqual(nodeObjectTypes[0].optionalLabels, [
+      { $ref: "#nl:Director" },
+    ]);
+    assert.strictEqual("impliedLabels" in nodeObjectTypes[1], false);
+    assert.strictEqual("optionalLabels" in nodeObjectTypes[1], false);
+
+    const parsed = fromJson(serialized);
+    assert.deepEqual(
+      parsed.nodeObjectTypes[0].impliedLabels.map((l) => l.$id),
+      ["nl:Person"]
+    );
+    assert.deepEqual(
+      parsed.nodeObjectTypes[0].optionalLabels.map((l) => l.$id),
+      ["nl:Director"]
+    );
+    assert.deepEqual(parsed.nodeObjectTypes[1].impliedLabels, []);
+    assert.deepEqual(parsed.nodeObjectTypes[1].optionalLabels, []);
+  });
+
   test("Serializes relationship end cardinality and round-trips it", () => {
     const nodeLabel = new model.NodeLabel("nl:CardTest", "CardTest", []);
     const person = new model.NodeObjectType("n:Person", [nodeLabel]);

@@ -39,6 +39,8 @@ export type RelationshipTypeJsonStruct = {
 export type NodeObjectTypeJsonStruct = {
   $id: string;
   labels: { $ref: string }[];
+  impliedLabels?: { $ref: string }[];
+  optionalLabels?: { $ref: string }[];
   description?: string;
   aliases?: string[];
   reference?: string;
