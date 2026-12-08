@@ -744,4 +744,41 @@ describe("Serializer tests", () => {
       nullable: false,
     });
   });
+
+  test("Serializes ontology-only property types", () => {
+    const ontologyTypes = [
+      "any",
+      "integer8",
+      "integer16",
+      "integer32",
+      "float32",
+      "uuid",
+      "zonedtime",
+      "zoneddatetime",
+    ] as const;
+
+    for (const ontologyType of ontologyTypes) {
+      const nodeLabel = new model.NodeLabel("nl:OntologyTest", "OntologyTest", [
+        new model.Property(
+          "p:OntologyTest.value",
+          "value",
+          new model.OntologyPropertyType(ontologyType),
+          false
+        ),
+      ]);
+      const nodeObjectType = new model.NodeObjectType("n:OntologyTest", [
+        nodeLabel,
+      ]);
+      const graphSchema = new model.GraphSchema([nodeObjectType], []);
+      const serialized = toJson(graphSchema);
+      const parsed = JSON.parse(serialized);
+      const prop =
+        parsed.graphSchemaRepresentation.graphSchema.nodeLabels[0].properties[0];
+      expect(prop).toMatchObject({
+        token: "value",
+        type: { type: ontologyType },
+        nullable: false,
+      });
+    }
+  });
 });

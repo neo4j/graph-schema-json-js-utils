@@ -4,6 +4,7 @@ import { readFile } from "../../../test/fs.utils.js";
 import { describe, test } from "vitest";
 import { fromJson } from "./index.js";
 import {
+  OntologyPropertyType,
   PrimitiveArrayPropertyType,
   PrimitivePropertyType,
 } from "../../model/index.js";
@@ -507,5 +508,56 @@ describe("Parser tests", () => {
     assert.strictEqual(vecType.type, "vector");
     assert.strictEqual(vecType.items.type, "integer32");
     assert.strictEqual(vecType.dimension, 128);
+  });
+
+  test("Parses ontology-only property types", () => {
+    const ontologyTypes = [
+      "any",
+      "integer8",
+      "integer16",
+      "integer32",
+      "float32",
+      "uuid",
+      "zonedtime",
+      "zoneddatetime",
+    ] as const;
+
+    for (const ontologyType of ontologyTypes) {
+      const schema = JSON.stringify({
+        graphSchemaRepresentation: {
+          graphSchema: {
+            nodeLabels: [
+              {
+                token: "OntologyLabel",
+                $id: "nl:OntologyLabel",
+                properties: [
+                  {
+                    token: "value",
+                    $id: "p:OntologyLabel.value",
+                    type: { type: ontologyType },
+                    nullable: false,
+                  },
+                ],
+              },
+            ],
+            relationshipTypes: [],
+            nodeObjectTypes: [
+              {
+                $id: "n:OntologyLabel",
+                labels: [{ $ref: "#nl:OntologyLabel" }],
+              },
+            ],
+            relationshipObjectTypes: [],
+            constraints: [],
+            indexes: [],
+          },
+        },
+      });
+      const parsed = fromJson(schema);
+      assert.ok(parsed.nodeLabels[0]);
+      const propertyType = parsed.nodeLabels[0].properties[0].type;
+      assert.ok(propertyType instanceof OntologyPropertyType);
+      assert.strictEqual(propertyType.type, ontologyType);
+    }
   });
 });

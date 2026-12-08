@@ -2,6 +2,8 @@ import {
   ConstraintType,
   EntityType,
   IndexType,
+  ONTOLOGY_ONLY_TYPE_OPTIONS,
+  OntologyPropertyTypes,
   PRIMITIVE_TYPE_OPTIONS,
   PrimitivePropertyTypes, VECTOR_TYPE_OPTIONS, VectorElementTypes,
 } from "../../model/index.js";
@@ -149,10 +151,15 @@ export type VectorPropertyTypeJsonStruct = {
   dimension?: number;
 };
 
+export type OntologyPropertyTypeJsonStruct = {
+  type: OntologyPropertyTypes;
+};
+
 export type PropertyTypeJsonStruct =
   | VectorPropertyTypeJsonStruct
   | PrimitiveArrayPropertyTypeJsonStruct
-  | PrimitivePropertyTypeJsonStruct;
+  | PrimitivePropertyTypeJsonStruct
+  | OntologyPropertyTypeJsonStruct;
 
 export const isPrimitivePropertyTypeJsonStruct = (
   propertyType: PropertyTypeJsonStruct
@@ -185,6 +192,16 @@ export const isVectorPropertyTypeJsonStruct = (
     typeof propertyType.items.type === "string" &&
     VECTOR_TYPE_OPTIONS.some((p) => propertyType.items.type === p) &&
     (propertyType.dimension === undefined || typeof propertyType.dimension === "number")
+  );
+};
+
+export const isOntologyPropertyTypeJsonStruct = (
+  propertyType: PropertyTypeJsonStruct
+): propertyType is OntologyPropertyTypeJsonStruct => {
+  return (
+    typeof propertyType === "object" &&
+    "type" in propertyType &&
+    ONTOLOGY_ONLY_TYPE_OPTIONS.some((p) => propertyType.type === p)
   );
 };
 
