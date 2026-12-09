@@ -1,5 +1,11 @@
 # @neo4j/graph-json-schema
 
+## 1.0.0-next.14
+
+### Minor Changes
+
+- 8351299: Add ontology-only property types: any, integer8, integer16, integer32, float32, uuid, zonedtime, and zoneddatetime
+
 ## 1.0.0-next.13
 
 ### Patch Changes
