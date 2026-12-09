@@ -357,7 +357,11 @@ export type IndexType =
 
 export type EntityType = "node" | "relationship";
 
-export type PropertyType = PrimitivePropertyType | PrimitiveArrayPropertyType | VectorPropertyType;
+export type PropertyType =
+  | PrimitivePropertyType
+  | PrimitiveArrayPropertyType
+  | VectorPropertyType
+  | OntologyPropertyType;
 
 export const isPrimitiveArrayPropertyType = (
   property: PropertyType
@@ -376,6 +380,16 @@ export const isPrimitivePropertyType = (
     property instanceof Object &&
     "type" in property &&
     PRIMITIVE_TYPE_OPTIONS.some((p) => property.type === p)
+  );
+};
+
+export const isOntologyPropertyType = (
+  property: PropertyType
+): property is OntologyPropertyType => {
+  return (
+    property instanceof Object &&
+    "type" in property &&
+    ONTOLOGY_ONLY_TYPE_OPTIONS.some((p) => property.type === p)
   );
 };
 
@@ -454,6 +468,14 @@ export class VectorPropertyType {
   }
 }
 
+export class OntologyPropertyType {
+  type: OntologyPropertyTypes;
+
+  constructor(type: OntologyPropertyTypes) {
+    this.type = type;
+  }
+}
+
 export const PRIMITIVE_TYPE_OPTIONS = [
   "integer",
   "string",
@@ -469,6 +491,19 @@ export const PRIMITIVE_TYPE_OPTIONS = [
 ] as const;
 
 export type PrimitivePropertyTypes = (typeof PRIMITIVE_TYPE_OPTIONS)[number];
+
+export const ONTOLOGY_ONLY_TYPE_OPTIONS = [
+  "any",
+  "integer8",
+  "integer16",
+  "integer32",
+  "float32",
+  "uuid",
+  "zonedtime",
+  "zoneddatetime",
+] as const;
+
+export type OntologyPropertyTypes = (typeof ONTOLOGY_ONLY_TYPE_OPTIONS)[number];
 
 export const isVectorPropertyType = (
   property: PropertyType

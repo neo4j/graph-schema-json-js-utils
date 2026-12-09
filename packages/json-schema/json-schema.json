@@ -482,17 +482,25 @@
     "PropertyTypesEnum": {
       "type": "string",
       "enum": [
-        "integer",
-        "string",
-        "float",
+        "any",
         "boolean",
-        "point",
         "date",
         "datetime",
-        "time",
-        "localtime",
+        "duration",
+        "float",
+        "float32",
+        "integer",
+        "integer16",
+        "integer32",
+        "integer8",
         "localdatetime",
-        "duration"
+        "localtime",
+        "point",
+        "string",
+        "time",
+        "uuid",
+        "zoneddatetime",
+        "zonedtime"
       ]
     },
     "RelationshipEnd": {

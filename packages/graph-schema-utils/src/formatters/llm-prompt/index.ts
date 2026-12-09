@@ -1,6 +1,7 @@
 import {
   GraphSchema,
   NodeObjectType,
+  OntologyPropertyType,
   PrimitivePropertyType,
   PropertyType,
   RelationshipObjectType,
@@ -144,7 +145,10 @@ function formatPropertyType(type: PropertyType | PropertyType[]): string {
   if (Array.isArray(type)) {
     return type.map(formatPropertyType).join("|");
   }
-  if (type instanceof PrimitivePropertyType) {
+  if (
+    type instanceof PrimitivePropertyType ||
+    type instanceof OntologyPropertyType
+  ) {
     return type.type;
   }
   return `${type.items.type}[]`;

@@ -6,6 +6,7 @@ import {
   NodeLabelIndex,
   NodeObjectType,
   Property,
+  OntologyPropertyType,
   PrimitiveArrayPropertyType,
   PrimitivePropertyType,
   PropertyType,
@@ -19,6 +20,7 @@ import {
   isNodeLabelIndex,
   isRelationshipTypeConstraint,
   isRelationshipTypeIndex,
+  isOntologyPropertyType,
   isPrimitivePropertyType,
   isPrimitiveArrayPropertyType,
   isVectorPropertyType,
@@ -32,6 +34,7 @@ import {
   isLookupIndexJsonStruct,
   isNodeLabelConstraintJsonStruct,
   isNodeLabelIndexJsonStruct,
+  isOntologyPropertyTypeJsonStruct,
   isPrimitiveArrayPropertyTypeJsonStruct,
   isPrimitivePropertyTypeJsonStruct,
   isRelationshipTypeConstraintJsonStruct,
@@ -42,6 +45,7 @@ import {
   NodeLabelIndexJsonStruct,
   NodeLabelJsonStruct,
   NodeObjectTypeJsonStruct,
+  OntologyPropertyTypeJsonStruct,
   PrimitiveArrayPropertyTypeJsonStruct,
   PrimitivePropertyTypeJsonStruct,
   PropertyJsonStruct,
@@ -558,6 +562,8 @@ const propertyType = {
           return propertyArrayType.extract(p);
         } else if (isVectorPropertyType(p)) {
           return propertyVectorType.extract(p);
+        } else if (isOntologyPropertyType(p)) {
+          return propertyOntologyType.extract(p);
         }
         throw Error(`Unknown property type in list ${p}`);
       });
@@ -568,6 +574,8 @@ const propertyType = {
       return propertyArrayType.extract(pt);
     } else if (isVectorPropertyType(pt)) {
       return propertyVectorType.extract(pt);
+    } else if (isOntologyPropertyType(pt)) {
+      return propertyOntologyType.extract(pt);
     }
     throw new Error(`Unknown property type ${pt}`);
   },
@@ -580,6 +588,8 @@ const propertyType = {
           return propertyBaseType.create(pt);
         } else if (isPrimitiveArrayPropertyTypeJsonStruct(pt)) {
           return propertyArrayType.create(pt.items.type);
+        } else if (isOntologyPropertyTypeJsonStruct(pt)) {
+          return propertyOntologyType.create(pt);
         }
         throw new Error(`Unknown property type in list ${pt}`);
       });
@@ -589,6 +599,9 @@ const propertyType = {
     }
     if (isVectorPropertyTypeJsonStruct(propertyTypeJson)) {
       return propertyVectorType.create(propertyTypeJson.items.type, propertyTypeJson.dimension);
+    }
+    if (isOntologyPropertyTypeJsonStruct(propertyTypeJson)) {
+      return propertyOntologyType.create(propertyTypeJson);
     }
     return propertyBaseType.create(propertyTypeJson);
   },
@@ -602,6 +615,16 @@ const propertyBaseType = {
   }),
   create: (btype: PrimitivePropertyTypeJsonStruct) =>
     new PrimitivePropertyType(btype.type),
+};
+
+const propertyOntologyType = {
+  extract: (
+    propertyOntologyType: OntologyPropertyType
+  ): OntologyPropertyTypeJsonStruct => ({
+    type: propertyOntologyType.type,
+  }),
+  create: (btype: OntologyPropertyTypeJsonStruct) =>
+    new OntologyPropertyType(btype.type),
 };
 
 const propertyArrayType = {
