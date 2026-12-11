@@ -513,10 +513,6 @@ describe("Parser tests", () => {
   test("Parses ontology-only property types", () => {
     const ontologyTypes = [
       "any",
-      "integer8",
-      "integer16",
-      "integer32",
-      "float32",
       "uuid",
       "zonedtime",
       "zoneddatetime",

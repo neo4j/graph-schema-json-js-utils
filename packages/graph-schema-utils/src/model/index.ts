@@ -494,10 +494,6 @@ export type PrimitivePropertyTypes = (typeof PRIMITIVE_TYPE_OPTIONS)[number];
 
 export const ONTOLOGY_ONLY_TYPE_OPTIONS = [
   "any",
-  "integer8",
-  "integer16",
-  "integer32",
-  "float32",
   "uuid",
   "zonedtime",
   "zoneddatetime",
