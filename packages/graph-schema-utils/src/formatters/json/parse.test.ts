@@ -4,7 +4,7 @@ import { readFile } from "../../../test/fs.utils.js";
 import { describe, test } from "vitest";
 import { fromJson } from "./index.js";
 import {
-  OntologyPropertyType,
+  StandalonePrimitivePropertyType,
   PrimitiveArrayPropertyType,
   PrimitivePropertyType,
 } from "../../model/index.js";
@@ -159,10 +159,7 @@ describe("Parser tests", () => {
     assert.strictEqual(parsed.relationshipObjectTypes[0].to.count, undefined);
     assert.strictEqual(parsed.relationshipObjectTypes[0].to.minCount, 0);
     assert.strictEqual(parsed.relationshipObjectTypes[0].to.maxCount, 5);
-    assert.strictEqual(
-      parsed.relationshipObjectTypes[1].from.count,
-      undefined
-    );
+    assert.strictEqual(parsed.relationshipObjectTypes[1].from.count, undefined);
     assert.strictEqual(
       parsed.relationshipObjectTypes[1].to.minCount,
       undefined
@@ -241,7 +238,7 @@ describe("Parser tests", () => {
                     items: { type: "float" },
                     dimension: 3,
                   },
-                  nullable: false
+                  nullable: false,
                 },
               ],
             },
@@ -255,12 +252,12 @@ describe("Parser tests", () => {
           nodeObjectTypes: [
             {
               $id: "n:TestLabel",
-              labels: [{ $ref: "#nl:TestLabel" }]
+              labels: [{ $ref: "#nl:TestLabel" }],
             },
             {
               $id: "n:OtherLabel",
-              labels: [{ $ref: "#nl:OtherLabel" }]
-            }
+              labels: [{ $ref: "#nl:OtherLabel" }],
+            },
           ],
           relationshipObjectTypes: [],
           constraints: [],
@@ -294,26 +291,26 @@ describe("Parser tests", () => {
                   $id: "p:VecLabelNoDim.vec",
                   type: {
                     type: "vector",
-                    items: { type: "float" }
+                    items: { type: "float" },
                     // dimension omitted
                   },
-                  nullable: false
-                }
-              ]
-            }
+                  nullable: false,
+                },
+              ],
+            },
           ],
           relationshipTypes: [],
           nodeObjectTypes: [
             {
               $id: "n:VecLabelNoDim",
-              labels: [{ $ref: "#nl:VecLabelNoDim" }]
-            }
+              labels: [{ $ref: "#nl:VecLabelNoDim" }],
+            },
           ],
           relationshipObjectTypes: [],
           constraints: [],
-          indexes: []
-        }
-      }
+          indexes: [],
+        },
+      },
     });
     const parsed = fromJson(schema);
     assert.ok(parsed.nodeLabels[0]);
@@ -342,25 +339,25 @@ describe("Parser tests", () => {
                   type: {
                     type: "vector",
                     items: { type: "float32" },
-                    dimension: 256
+                    dimension: 256,
                   },
-                  nullable: false
-                }
-              ]
-            }
+                  nullable: false,
+                },
+              ],
+            },
           ],
           relationshipTypes: [],
           nodeObjectTypes: [
             {
               $id: "n:VecFloat32Label",
-              labels: [{ $ref: "#nl:VecFloat32Label" }]
-            }
+              labels: [{ $ref: "#nl:VecFloat32Label" }],
+            },
           ],
           relationshipObjectTypes: [],
           constraints: [],
-          indexes: []
-        }
-      }
+          indexes: [],
+        },
+      },
     });
     const parsed = fromJson(schema);
     assert.ok(parsed.nodeLabels[0]);
@@ -387,25 +384,25 @@ describe("Parser tests", () => {
                   type: {
                     type: "vector",
                     items: { type: "integer8" },
-                    dimension: 128
+                    dimension: 128,
                   },
-                  nullable: false
-                }
-              ]
-            }
+                  nullable: false,
+                },
+              ],
+            },
           ],
           relationshipTypes: [],
           nodeObjectTypes: [
             {
               $id: "n:VecInteger8Label",
-              labels: [{ $ref: "#nl:VecInteger8Label" }]
-            }
+              labels: [{ $ref: "#nl:VecInteger8Label" }],
+            },
           ],
           relationshipObjectTypes: [],
           constraints: [],
-          indexes: []
-        }
-      }
+          indexes: [],
+        },
+      },
     });
     // ARRANGE + ACT
     const parsed = fromJson(schema);
@@ -433,25 +430,25 @@ describe("Parser tests", () => {
                   type: {
                     type: "vector",
                     items: { type: "integer16" },
-                    dimension: 128
+                    dimension: 128,
                   },
-                  nullable: false
-                }
-              ]
-            }
+                  nullable: false,
+                },
+              ],
+            },
           ],
           relationshipTypes: [],
           nodeObjectTypes: [
             {
               $id: "n:VecInteger16Label",
-              labels: [{ $ref: "#nl:VecInteger16Label" }]
-            }
+              labels: [{ $ref: "#nl:VecInteger16Label" }],
+            },
           ],
           relationshipObjectTypes: [],
           constraints: [],
-          indexes: []
-        }
-      }
+          indexes: [],
+        },
+      },
     });
     // ARRANGE + ACT
     const parsed = fromJson(schema);
@@ -479,25 +476,25 @@ describe("Parser tests", () => {
                   type: {
                     type: "vector",
                     items: { type: "integer32" },
-                    dimension: 128
+                    dimension: 128,
                   },
-                  nullable: false
-                }
-              ]
-            }
+                  nullable: false,
+                },
+              ],
+            },
           ],
           relationshipTypes: [],
           nodeObjectTypes: [
             {
               $id: "n:VecInteger32Label",
-              labels: [{ $ref: "#nl:VecInteger32Label" }]
-            }
+              labels: [{ $ref: "#nl:VecInteger32Label" }],
+            },
           ],
           relationshipObjectTypes: [],
           constraints: [],
-          indexes: []
-        }
-      }
+          indexes: [],
+        },
+      },
     });
     // ARRANGE + ACT
     const parsed = fromJson(schema);
@@ -510,25 +507,22 @@ describe("Parser tests", () => {
     assert.strictEqual(vecType.dimension, 128);
   });
 
-  test("Parses ontology-only property types", () => {
-    const ontologyTypes = [
-      "any",
-      "uuid",
-    ] as const;
+  test("Parses standalone primitive property types", () => {
+    const standaloneTypes = ["any", "uuid"] as const;
 
-    for (const ontologyType of ontologyTypes) {
+    for (const standaloneType of standaloneTypes) {
       const schema = JSON.stringify({
         graphSchemaRepresentation: {
           graphSchema: {
             nodeLabels: [
               {
-                token: "OntologyLabel",
-                $id: "nl:OntologyLabel",
+                token: "StandaloneLabel",
+                $id: "nl:StandaloneLabel",
                 properties: [
                   {
                     token: "value",
-                    $id: "p:OntologyLabel.value",
-                    type: { type: ontologyType },
+                    $id: "p:StandaloneLabel.value",
+                    type: { type: standaloneType },
                     nullable: false,
                   },
                 ],
@@ -537,8 +531,8 @@ describe("Parser tests", () => {
             relationshipTypes: [],
             nodeObjectTypes: [
               {
-                $id: "n:OntologyLabel",
-                labels: [{ $ref: "#nl:OntologyLabel" }],
+                $id: "n:StandaloneLabel",
+                labels: [{ $ref: "#nl:StandaloneLabel" }],
               },
             ],
             relationshipObjectTypes: [],
@@ -550,8 +544,8 @@ describe("Parser tests", () => {
       const parsed = fromJson(schema);
       assert.ok(parsed.nodeLabels[0]);
       const propertyType = parsed.nodeLabels[0].properties[0].type;
-      assert.ok(propertyType instanceof OntologyPropertyType);
-      assert.strictEqual(propertyType.type, ontologyType);
+      assert.ok(propertyType instanceof StandalonePrimitivePropertyType);
+      assert.strictEqual(propertyType.type, standaloneType);
     }
   });
 });

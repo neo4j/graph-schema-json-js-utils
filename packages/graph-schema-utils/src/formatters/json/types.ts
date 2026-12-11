@@ -2,10 +2,12 @@ import {
   ConstraintType,
   EntityType,
   IndexType,
-  ONTOLOGY_ONLY_TYPE_OPTIONS,
-  OntologyPropertyTypes,
+  STANDALONE_PRIMITIVE_TYPES,
+  StandalonePrimitivePropertyTypes,
   PRIMITIVE_TYPE_OPTIONS,
-  PrimitivePropertyTypes, VECTOR_TYPE_OPTIONS, VectorElementTypes,
+  PrimitivePropertyTypes,
+  VECTOR_TYPE_OPTIONS,
+  VectorElementTypes,
 } from "../../model/index.js";
 
 export type RootSchemaJsonStruct = {
@@ -48,19 +50,19 @@ export type NodeObjectTypeJsonStruct = {
   reference?: string;
 };
 
-export type RelationshipEndTypeJsonStruct = 
-| {
-  $ref: string;
-  count: number;
-  minCount?: undefined;
-  maxCount?: undefined;
-}
-| {
-  $ref: string;
-  count?: undefined;
-  minCount?: number;
-  maxCount?: number;
-};
+export type RelationshipEndTypeJsonStruct =
+  | {
+      $ref: string;
+      count: number;
+      minCount?: undefined;
+      maxCount?: undefined;
+    }
+  | {
+      $ref: string;
+      count?: undefined;
+      minCount?: number;
+      maxCount?: number;
+    };
 
 export type RelationshipObjectTypeJsonStruct = {
   $id: string;
@@ -140,7 +142,7 @@ export type PropertyJsonStruct = {
 };
 
 export type PrimitivePropertyTypeJsonStruct = { type: PrimitivePropertyTypes };
-export type VectorElementTypeJsonStruct = { type: VectorElementTypes }
+export type VectorElementTypeJsonStruct = { type: VectorElementTypes };
 export type PrimitiveArrayPropertyTypeJsonStruct = {
   type: "array";
   items: { type: PrimitivePropertyTypes };
@@ -151,15 +153,15 @@ export type VectorPropertyTypeJsonStruct = {
   dimension?: number;
 };
 
-export type OntologyPropertyTypeJsonStruct = {
-  type: OntologyPropertyTypes;
+export type StandalonePrimitivePropertyTypeJsonStruct = {
+  type: StandalonePrimitivePropertyTypes;
 };
 
 export type PropertyTypeJsonStruct =
   | VectorPropertyTypeJsonStruct
   | PrimitiveArrayPropertyTypeJsonStruct
   | PrimitivePropertyTypeJsonStruct
-  | OntologyPropertyTypeJsonStruct;
+  | StandalonePrimitivePropertyTypeJsonStruct;
 
 export const isPrimitivePropertyTypeJsonStruct = (
   propertyType: PropertyTypeJsonStruct
@@ -183,7 +185,7 @@ export const isPrimitiveArrayPropertyTypeJsonStruct = (
 };
 
 export const isVectorPropertyTypeJsonStruct = (
-  propertyType: PropertyTypeJsonStruct,
+  propertyType: PropertyTypeJsonStruct
 ): propertyType is VectorPropertyTypeJsonStruct => {
   return (
     typeof propertyType === "object" &&
@@ -191,17 +193,18 @@ export const isVectorPropertyTypeJsonStruct = (
     propertyType.items !== undefined &&
     typeof propertyType.items.type === "string" &&
     VECTOR_TYPE_OPTIONS.some((p) => propertyType.items.type === p) &&
-    (propertyType.dimension === undefined || typeof propertyType.dimension === "number")
+    (propertyType.dimension === undefined ||
+      typeof propertyType.dimension === "number")
   );
 };
 
-export const isOntologyPropertyTypeJsonStruct = (
+export const isStandalonePrimitivePropertyTypeJsonStruct = (
   propertyType: PropertyTypeJsonStruct
-): propertyType is OntologyPropertyTypeJsonStruct => {
+): propertyType is StandalonePrimitivePropertyTypeJsonStruct => {
   return (
     typeof propertyType === "object" &&
     "type" in propertyType &&
-    ONTOLOGY_ONLY_TYPE_OPTIONS.some((p) => propertyType.type === p)
+    STANDALONE_PRIMITIVE_TYPES.some((p) => propertyType.type === p)
   );
 };
 

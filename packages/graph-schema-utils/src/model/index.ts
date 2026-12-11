@@ -135,7 +135,12 @@ export class RelationshipEndType {
   minCount?: number;
   maxCount?: number;
 
-  constructor(node: NodeObjectType, count?: number, minCount?: number, maxCount?: number) {
+  constructor(
+    node: NodeObjectType,
+    count?: number,
+    minCount?: number,
+    maxCount?: number
+  ) {
     this.node = node;
     if (count !== undefined) {
       this.count = count;
@@ -157,7 +162,7 @@ export class RelationshipObjectType {
   description?: string;
   aliases?: string[];
   reference?: string;
-  
+
   constructor(
     id: string,
     type: RelationshipType,
@@ -361,7 +366,7 @@ export type PropertyType =
   | PrimitivePropertyType
   | PrimitiveArrayPropertyType
   | VectorPropertyType
-  | OntologyPropertyType;
+  | StandalonePrimitivePropertyType;
 
 export const isPrimitiveArrayPropertyType = (
   property: PropertyType
@@ -383,13 +388,13 @@ export const isPrimitivePropertyType = (
   );
 };
 
-export const isOntologyPropertyType = (
+export const isStandalonePrimitivePropertyType = (
   property: PropertyType
-): property is OntologyPropertyType => {
+): property is StandalonePrimitivePropertyType => {
   return (
     property instanceof Object &&
     "type" in property &&
-    ONTOLOGY_ONLY_TYPE_OPTIONS.some((p) => property.type === p)
+    STANDALONE_PRIMITIVE_TYPES.some((p) => property.type === p)
   );
 };
 
@@ -468,10 +473,10 @@ export class VectorPropertyType {
   }
 }
 
-export class OntologyPropertyType {
-  type: OntologyPropertyTypes;
+export class StandalonePrimitivePropertyType {
+  type: StandalonePrimitivePropertyTypes;
 
-  constructor(type: OntologyPropertyTypes) {
+  constructor(type: StandalonePrimitivePropertyTypes) {
     this.type = type;
   }
 }
@@ -492,12 +497,11 @@ export const PRIMITIVE_TYPE_OPTIONS = [
 
 export type PrimitivePropertyTypes = (typeof PRIMITIVE_TYPE_OPTIONS)[number];
 
-export const ONTOLOGY_ONLY_TYPE_OPTIONS = [
-  "any",
-  "uuid",
-] as const;
+// Types that can only be used standalone, not inside array or vector types
+export const STANDALONE_PRIMITIVE_TYPES = ["any", "uuid"] as const;
 
-export type OntologyPropertyTypes = (typeof ONTOLOGY_ONLY_TYPE_OPTIONS)[number];
+export type StandalonePrimitivePropertyTypes =
+  (typeof STANDALONE_PRIMITIVE_TYPES)[number];
 
 export const isVectorPropertyType = (
   property: PropertyType
