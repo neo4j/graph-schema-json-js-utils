@@ -494,9 +494,7 @@
         "point",
         "string",
         "time",
-        "uuid",
-        "zoneddatetime",
-        "zonedtime"
+        "uuid"
       ]
     },
     "RelationshipEnd": {

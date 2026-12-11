@@ -495,8 +495,6 @@ export type PrimitivePropertyTypes = (typeof PRIMITIVE_TYPE_OPTIONS)[number];
 export const ONTOLOGY_ONLY_TYPE_OPTIONS = [
   "any",
   "uuid",
-  "zonedtime",
-  "zoneddatetime",
 ] as const;
 
 export type OntologyPropertyTypes = (typeof ONTOLOGY_ONLY_TYPE_OPTIONS)[number];

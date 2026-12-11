@@ -749,8 +749,6 @@ describe("Serializer tests", () => {
     const ontologyTypes = [
       "any",
       "uuid",
-      "zonedtime",
-      "zoneddatetime",
     ] as const;
 
     for (const ontologyType of ontologyTypes) {
