@@ -1,5 +1,11 @@
 # @neo4j/graph-json-schema
 
+## 1.0.0-next.15
+
+### Patch Changes
+
+- d351523: remove extra property types on ontology and rename OntologyPropertyType to StandalonePrimitivePropertyType
+
 ## 1.0.0-next.14
 
 ### Minor Changes

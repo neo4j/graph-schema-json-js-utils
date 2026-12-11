@@ -1,5 +1,11 @@
 # @neo4j/graph-schema-utils
 
+## 1.0.0-next.29
+
+### Patch Changes
+
+- d351523: remove extra property types on ontology and rename OntologyPropertyType to StandalonePrimitivePropertyType
+
 ## 1.0.0-next.28
 
 ### Minor Changes
