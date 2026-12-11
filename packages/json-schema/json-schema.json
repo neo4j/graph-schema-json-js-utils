@@ -488,19 +488,13 @@
         "datetime",
         "duration",
         "float",
-        "float32",
         "integer",
-        "integer16",
-        "integer32",
-        "integer8",
         "localdatetime",
         "localtime",
         "point",
         "string",
         "time",
-        "uuid",
-        "zoneddatetime",
-        "zonedtime"
+        "uuid"
       ]
     },
     "RelationshipEnd": {

@@ -6,7 +6,7 @@ import {
   NodeLabelIndex,
   NodeObjectType,
   Property,
-  OntologyPropertyType,
+  StandalonePrimitivePropertyType,
   PrimitiveArrayPropertyType,
   PrimitivePropertyType,
   PropertyType,
@@ -20,7 +20,7 @@ import {
   isNodeLabelIndex,
   isRelationshipTypeConstraint,
   isRelationshipTypeIndex,
-  isOntologyPropertyType,
+  isStandalonePrimitivePropertyType,
   isPrimitivePropertyType,
   isPrimitiveArrayPropertyType,
   isVectorPropertyType,
@@ -34,7 +34,7 @@ import {
   isLookupIndexJsonStruct,
   isNodeLabelConstraintJsonStruct,
   isNodeLabelIndexJsonStruct,
-  isOntologyPropertyTypeJsonStruct,
+  isStandalonePrimitivePropertyTypeJsonStruct,
   isPrimitiveArrayPropertyTypeJsonStruct,
   isPrimitivePropertyTypeJsonStruct,
   isRelationshipTypeConstraintJsonStruct,
@@ -45,7 +45,7 @@ import {
   NodeLabelIndexJsonStruct,
   NodeLabelJsonStruct,
   NodeObjectTypeJsonStruct,
-  OntologyPropertyTypeJsonStruct,
+  StandalonePrimitivePropertyTypeJsonStruct,
   PrimitiveArrayPropertyTypeJsonStruct,
   PrimitivePropertyTypeJsonStruct,
   PropertyJsonStruct,
@@ -562,8 +562,8 @@ const propertyType = {
           return propertyArrayType.extract(p);
         } else if (isVectorPropertyType(p)) {
           return propertyVectorType.extract(p);
-        } else if (isOntologyPropertyType(p)) {
-          return propertyOntologyType.extract(p);
+        } else if (isStandalonePrimitivePropertyType(p)) {
+          return propertyStandalonePrimitiveType.extract(p);
         }
         throw Error(`Unknown property type in list ${p}`);
       });
@@ -574,8 +574,8 @@ const propertyType = {
       return propertyArrayType.extract(pt);
     } else if (isVectorPropertyType(pt)) {
       return propertyVectorType.extract(pt);
-    } else if (isOntologyPropertyType(pt)) {
-      return propertyOntologyType.extract(pt);
+    } else if (isStandalonePrimitivePropertyType(pt)) {
+      return propertyStandalonePrimitiveType.extract(pt);
     }
     throw new Error(`Unknown property type ${pt}`);
   },
@@ -588,8 +588,8 @@ const propertyType = {
           return propertyBaseType.create(pt);
         } else if (isPrimitiveArrayPropertyTypeJsonStruct(pt)) {
           return propertyArrayType.create(pt.items.type);
-        } else if (isOntologyPropertyTypeJsonStruct(pt)) {
-          return propertyOntologyType.create(pt);
+        } else if (isStandalonePrimitivePropertyTypeJsonStruct(pt)) {
+          return propertyStandalonePrimitiveType.create(pt);
         }
         throw new Error(`Unknown property type in list ${pt}`);
       });
@@ -598,10 +598,13 @@ const propertyType = {
       return propertyArrayType.create(propertyTypeJson.items.type);
     }
     if (isVectorPropertyTypeJsonStruct(propertyTypeJson)) {
-      return propertyVectorType.create(propertyTypeJson.items.type, propertyTypeJson.dimension);
+      return propertyVectorType.create(
+        propertyTypeJson.items.type,
+        propertyTypeJson.dimension
+      );
     }
-    if (isOntologyPropertyTypeJsonStruct(propertyTypeJson)) {
-      return propertyOntologyType.create(propertyTypeJson);
+    if (isStandalonePrimitivePropertyTypeJsonStruct(propertyTypeJson)) {
+      return propertyStandalonePrimitiveType.create(propertyTypeJson);
     }
     return propertyBaseType.create(propertyTypeJson);
   },
@@ -617,14 +620,14 @@ const propertyBaseType = {
     new PrimitivePropertyType(btype.type),
 };
 
-const propertyOntologyType = {
+const propertyStandalonePrimitiveType = {
   extract: (
-    propertyOntologyType: OntologyPropertyType
-  ): OntologyPropertyTypeJsonStruct => ({
-    type: propertyOntologyType.type,
+    propertyStandalonePrimitiveType: StandalonePrimitivePropertyType
+  ): StandalonePrimitivePropertyTypeJsonStruct => ({
+    type: propertyStandalonePrimitiveType.type,
   }),
-  create: (btype: OntologyPropertyTypeJsonStruct) =>
-    new OntologyPropertyType(btype.type),
+  create: (btype: StandalonePrimitivePropertyTypeJsonStruct) =>
+    new StandalonePrimitivePropertyType(btype.type),
 };
 
 const propertyArrayType = {
@@ -665,7 +668,10 @@ const propertyVectorType = {
     type: VectorPropertyTypeJsonStruct["items"]["type"],
     dimension?: number
   ) => {
-      return new VectorPropertyType(propertyVectorElementType.create({ type }), dimension);
+    return new VectorPropertyType(
+      propertyVectorElementType.create({ type }),
+      dimension
+    );
   },
 };
 
@@ -705,9 +711,7 @@ const nodeObjectType = {
       nodeObjectType.aliases,
       nodeObjectType.reference,
       (nodeObjectType.impliedLabels ?? []).map(({ $ref }) => labelLookup($ref)),
-      (nodeObjectType.optionalLabels ?? []).map(({ $ref }) =>
-        labelLookup($ref)
-      )
+      (nodeObjectType.optionalLabels ?? []).map(({ $ref }) => labelLookup($ref))
     );
   },
   toRef: (nodeObjectType: NodeObjectType) => {
@@ -729,7 +733,12 @@ const relationshipEnd = {
       ...nodeObjectType.toRef(end.node),
     };
     if (end.count !== undefined) {
-      return { ...result, count: end.count, minCount: undefined, maxCount: undefined };
+      return {
+        ...result,
+        count: end.count,
+        minCount: undefined,
+        maxCount: undefined,
+      };
     }
     if (end.minCount !== undefined || end.maxCount !== undefined) {
       return { ...result, minCount: end.minCount, maxCount: end.maxCount };
@@ -738,7 +747,10 @@ const relationshipEnd = {
   },
   create: (
     end: RelationshipEndTypeJsonStruct,
-    nodeObjectTypeLookup: (ref: string, direction: "from" | "to") => NodeObjectType,
+    nodeObjectTypeLookup: (
+      ref: string,
+      direction: "from" | "to"
+    ) => NodeObjectType,
     direction: "from" | "to"
   ) =>
     new RelationshipEndType(

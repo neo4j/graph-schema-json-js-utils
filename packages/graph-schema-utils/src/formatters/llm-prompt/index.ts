@@ -1,7 +1,7 @@
 import {
   GraphSchema,
   NodeObjectType,
-  OntologyPropertyType,
+  StandalonePrimitivePropertyType,
   PrimitivePropertyType,
   PropertyType,
   RelationshipObjectType,
@@ -147,7 +147,7 @@ function formatPropertyType(type: PropertyType | PropertyType[]): string {
   }
   if (
     type instanceof PrimitivePropertyType ||
-    type instanceof OntologyPropertyType
+    type instanceof StandalonePrimitivePropertyType
   ) {
     return type.type;
   }
