@@ -16,7 +16,7 @@
   ],
   "devDependencies": {
     "ajv": "^8.11.0",
-    "vitest": "5.0.5"
+    "vitest": "5.1.2"
   },
   "author": "",
   "license": "Apache-2.0"
